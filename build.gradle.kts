@@ -12,7 +12,7 @@ plugins {
 }
 
 group = "cn.srclink"
-version = "1.0-SNAPSHOT"
+version = "0.0.1"
 
 repositories {
     maven(url = "https://mirrors.cloud.tencent.com/nexus/repository/maven-public/")
