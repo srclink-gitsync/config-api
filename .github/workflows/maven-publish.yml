@@ -35,7 +35,7 @@ jobs:
       - name: Build and publish to local staging
         env:
           SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
-          SIGNING_KEY_ID: B6C98959E3B6E377
+          SIGNING_KEY_ID: ${{ vars.SIGNING_KEY_ID }}
           SIGNING_KEY_PASSWORD: ""
         run: |
           chmod +x gradlew
