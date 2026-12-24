@@ -4,7 +4,7 @@ import java.time.Year
 plugins {
     id("java-library")
     kotlin("jvm") version "2.1.0"
-    id("org.jreleaser") version "1.21.0"
+    id("org.jreleaser") version "1.24.0"
     id("org.jetbrains.dokka") version "2.2.0"
     id("org.jetbrains.dokka-javadoc") version "2.2.0"
     id("signing")
@@ -73,10 +73,15 @@ publishing {
 }
 
 signing {
+    val signingKeyId = System.getenv("SIGNING_KEY_ID")
     val signingKey = System.getenv("SIGNING_KEY")
     val signingPassword = System.getenv("SIGNING_KEY_PASSWORD")
     if (!signingKey.isNullOrBlank()) {
-        useInMemoryPgpKeys(signingKey, signingPassword.orEmpty())
+        if (!signingKeyId.isNullOrBlank()) {
+            useInMemoryPgpKeys(signingKeyId, signingKey, signingPassword.orEmpty())
+        } else {
+            useInMemoryPgpKeys(signingKey, signingPassword.orEmpty())
+        }
     } else {
         useGpgCmd()
     }
