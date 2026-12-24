@@ -73,7 +73,13 @@ publishing {
 }
 
 signing {
-    useGpgCmd()
+    val signingKey = System.getenv("SIGNING_KEY")
+    val signingPassword = System.getenv("SIGNING_KEY_PASSWORD")
+    if (!signingKey.isNullOrBlank()) {
+        useInMemoryPgpKeys(signingKey, signingPassword.orEmpty())
+    } else {
+        useGpgCmd()
+    }
     sign(publishing.publications["mavenJava"])
 }
 
